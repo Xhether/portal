@@ -1,0 +1,19 @@
+[server]
+host = "0.0.0.0"
+port = 8080
+
+[mongodb]
+# For MongoDB Atlas, set MONGODB_URI environment variable:
+# export MONGODB_URI="mongodb+srv://username:password@cluster.mongodb.net/x402_gateway?retryWrites=true&w=majority"
+# For local MongoDB:
+uri = "mongodb://localhost:27017"
+database = "x402_gateway"
+
+[cdp]
+# CDP credentials loaded from environment
+api_key_name = ""
+api_key_private_key = ""
+
+[budget]
+# Default warning threshold (percentage of limit)
+warning_threshold = 0.8

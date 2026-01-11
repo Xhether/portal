@@ -1,0 +1,56 @@
+[package]
+name = "x402-gateway"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+# Async runtime
+tokio = { version = "1", features = ["full"] }
+
+# HTTP server + client
+axum = { version = "0.7", features = ["macros"] }
+reqwest = { version = "0.12", features = ["json", "stream"] }
+tower = "0.5"
+tower-http = { version = "0.6", features = ["cors", "trace"] }
+hyper = { version = "1.4", features = ["full"] }
+http-body-util = "0.1"
+
+# MongoDB (v3 has tokio as default runtime)
+mongodb = "3"
+bson = { version = "2", features = ["chrono-0_4"] }
+regex = "1"
+
+# Serialization
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+# Configuration
+config = "0.14"
+dotenvy = "0.15"
+
+# Logging
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter", "json"] }
+
+# Error handling
+thiserror = "2"
+anyhow = "1"
+
+# Time
+chrono = { version = "0.4", features = ["serde"] }
+
+# Ethereum types + signing (for x402 payment proofs)
+alloy = { version = "0.8", features = ["full"] }
+
+# Utilities
+uuid = { version = "1", features = ["v4", "serde"] }
+base64 = "0.22"
+futures = "0.3"
+
+# x402 protocol - we implement the client-side payment logic ourselves
+# since x402-rs/x402-reqwest have version conflicts with alloy
+# The x402 protocol uses EIP-3009 (transferWithAuthorization) for USDC payments
+
+[dev-dependencies]
+tokio-test = "0.4"
+wiremock = "0.6"
